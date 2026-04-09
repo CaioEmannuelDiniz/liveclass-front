@@ -1,0 +1,227 @@
+/* Layout Geral */
+.room-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    background-color: #0f172a; 
+    color: white;
+    overflow: hidden;
+}
+
+/* Header da Sala */
+.room-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+    background-color: #1e293b;
+    border-bottom: 1px solid #334155;
+    z-index: 10;
+    min-height: 60px;
+}
+
+.header-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.room-header h2 { 
+    font-size: 1.1rem; 
+    margin: 0; 
+}
+
+.badge-code { 
+    background: #2563eb; 
+    padding: 4px 12px; 
+    border-radius: 20px; 
+    font-size: 0.75rem; 
+    font-weight: bold; 
+    text-transform: uppercase;
+}
+
+/* Container das Ações (Botões de Sair e Encerrar) */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Botão de Sair Comum */
+.btn-leave {
+    background-color: #334155;
+    color: white;
+    border: 1px solid #475569;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-leave:hover {
+    background-color: #ef4444; /* Fica vermelho ao passar o mouse */
+    border-color: #ef4444;
+}
+
+/* Botão de Encerrar Aula (Exclusivo Professor) */
+.btn-close-room {
+    background-color: transparent;
+    color: #ff4d4d;
+    border: 1px solid #ff4d4d;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-close-room:hover {
+    background-color: #ff4d4d;
+    color: white;
+}
+
+/* Área Principal: Vídeo + Chat */
+.room-content {
+    display: flex;
+    flex: 1; 
+    overflow: hidden;
+}
+
+/* Seção do Vídeo */
+.video-section {
+    flex: 3; 
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.video-placeholder {
+    color: #64748b;
+    font-size: 1.2rem;
+    text-align: center;
+}
+
+/* Seção do Chat */
+.chat-section {
+    flex: 1; 
+    min-width: 320px;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid #e2e8f0;
+}
+
+/* Mensagens do Chat */
+.chat-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: #f8fafc;
+}
+
+/* Balão Base (Outros usuários - Esquerda) */
+.message {
+    padding: 10px 14px;
+    border-radius: 12px;
+    max-width: 85%;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    color: #1e293b;
+    background: #ffffff;
+    align-self: flex-start;
+    border: 1px solid #e2e8f0;
+    border-bottom-left-radius: 2px;
+}
+
+/* Balão "ME" (Você - Direita) */
+.message.me {
+    background: #dbeafe;
+    align-self: flex-end;
+    border: 1px solid #bfdbfe;
+    border-bottom-right-radius: 2px;
+    border-bottom-left-radius: 12px;
+}
+
+.message strong {
+    display: block;
+    font-size: 0.75rem;
+    margin-bottom: 2px;
+}
+
+/* Horário */
+.message small {
+    display: block;
+    font-size: 0.65rem;
+    color: #94a3b8;
+    margin-top: 4px;
+    text-align: right;
+}
+
+.message  system{
+    color: greenyellow;
+}
+
+/* Área de Input */
+.chat-input {
+    padding: 15px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    gap: 10px;
+    background: white;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-size: 0.9rem;
+    color: #1e293b;
+    background: transparent;
+}
+
+.chat-input input:focus {
+    border-color: #2563eb;
+}
+
+.chat-input button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 0 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.chat-input button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+    .room-content {
+        flex-direction: column;
+    }
+    .video-section {
+        flex: none;
+        height: 35vh;
+    }
+    .chat-section {
+        min-width: 100%;
+        flex: 1;
+    }
+    .room-header {
+        padding: 10px 15px;
+    }
+}
