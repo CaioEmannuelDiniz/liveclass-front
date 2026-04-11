@@ -4,7 +4,7 @@ import { Register } from './pages/Register/Register';
 import { Dashboard } from './pages/Dashboard/Dashboard';
 import { StudentDashboard } from './pages/StudentDashboard/StudentDashboard';
 import { ProtectedRoute } from './components/ProtectedRoute';
-import { Room } from './pages/Room/room';
+import { Room } from './pages/Room/Room';
 
 function App() {
   return (
